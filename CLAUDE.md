@@ -15,7 +15,7 @@ Python CLI script that processes raw intersection traffic events from JSON, vali
 
 - Normalize `intersection_id` (strip spaces, uppercase) and `vehicle_type` (strip spaces, lowercase).
 - Deduplicate events by `event_id` (keep the first valid occurrence; an invalid copy does not block a later valid one).
-- Reject/log invalid records: missing `speed_kmh`, negative `speed_kmh`, `speed_kmh > 400` (reason `too_high_speed`), empty `intersection_id`.
+- Reject/log invalid records: missing `speed_kmh`, negative `speed_kmh`, `speed_kmh > 250` (sensor fault, reason `sensor_fault`), empty `intersection_id`.
 - Flag speeding violations when `speed_kmh > 70`.
 
 ## Mandatory Self-Verification Loop
