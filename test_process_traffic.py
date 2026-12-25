@@ -71,7 +71,7 @@ def test_real_data_rejected() -> None:
             {"event_id": "E104", "reason": "duplicate_event_id"},
             {"event_id": "E105", "reason": "missing_speed"},
             {"event_id": "E109", "reason": "empty_intersection_id"},
-            {"event_id": "E110", "reason": "too_high_speed"},
+            {"event_id": "E110", "reason": "sensor_fault"},
         ],
     }
 
@@ -83,7 +83,7 @@ def test_real_data_rejected() -> None:
         ({"speed_kmh": 0}, None),
         ({"speed_kmh": None}, "missing_speed"),
         ({"speed_kmh": -0.1}, "negative_speed"),
-        ({"speed_kmh": 999}, "too_high_speed"),
+        ({"speed_kmh": 999}, "sensor_fault"),
         ({"speed_kmh": "54"}, "invalid_speed"),
         ({"speed_kmh": True}, "invalid_speed"),
         ({"speed_kmh": float("nan")}, "invalid_speed"),
@@ -97,7 +97,7 @@ def test_rejection_reason(changes: dict, expected: str | None) -> None:
     INPUT: changes - fields to override; expected - reason or None.
     OUTPUT: None (asserts).
     Edge cases: spaces-only id, text speed, boolean speed, NaN,
-        maximum speed boundary (400).
+        a speed far above the sensor limit.
     Example: {"speed_kmh": "54"} -> "invalid_speed"
     """
     event = pt.normalize_event(make_event(**changes))
@@ -119,6 +119,20 @@ def test_speed_limit_boundary(speed: float, is_speeding: bool) -> None:
     assert summary["speeding_event_ids"] == (["E1"] if is_speeding else [])
 
 
+@pytest.mark.parametrize("speed, expected", [(250, None), (250.1, "sensor_fault")])
+def test_sensor_fault_boundary(speed: float, expected: str | None) -> None:
+    """Goal: check that only speeds strictly above 250 are sensor faults.
+
+    INPUT: speed; expected - reason or None.
+    OUTPUT: None (asserts).
+    Edge cases: exactly 250 is still a valid (speeding) event.
+    Example: 250.1 -> "sensor_fault"
+    """
+    event = pt.normalize_event(make_event(speed_kmh=speed))
+
+    assert pt.get_rejection_reason(event) == expected
+
+
 def test_first_valid_occurrence_wins() -> None:
     """Goal: check that later copies of an event_id are dropped.
 
@@ -135,7 +149,7 @@ def test_first_valid_occurrence_wins() -> None:
     assert [r["reason"] for r in rejected] == ["negative_speed"]
     valid, rejected = pt.clean_events([make_event(speed_kmh=-1), make_event(speed_kmh=100), make_event()])
     assert [event["speed_kmh"] for event in valid] == [100]
-    assert [r["reason"] for r in rejected] == ["negative_speed"] or ["duplicate_event_id"]
+    assert [r["reason"] for r in rejected] == ["negative_speed", "duplicate_event_id"]
 
 
 @pytest.mark.parametrize(

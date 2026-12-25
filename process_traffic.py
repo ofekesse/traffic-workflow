@@ -5,7 +5,7 @@ import math
 from pathlib import Path
 
 SPEED_LIMIT_KMH = 70
-MAX_SPEED_KMH = 400
+MAX_SPEED_KMH = 250
 BASE_DIR = Path(__file__).parent
 
 
@@ -72,7 +72,7 @@ def get_rejection_reason(event: dict) -> str | None:
     if not math.isfinite(speed):
         return "invalid_speed"
     if speed > MAX_SPEED_KMH:
-        return "too_high_speed"
+        return "sensor_fault"
     if speed < 0:
         return "negative_speed"
     return None
