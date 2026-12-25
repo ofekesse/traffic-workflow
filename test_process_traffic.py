@@ -65,12 +65,13 @@ def test_real_data_rejected() -> None:
     report = pt.build_report(pt.load_events(DATA_FILE))
 
     assert report["rejected"] == {
-        "count": 4,
+        "count": 5,
         "records": [
             {"event_id": "E103", "reason": "negative_speed"},
             {"event_id": "E104", "reason": "duplicate_event_id"},
             {"event_id": "E105", "reason": "missing_speed"},
             {"event_id": "E109", "reason": "empty_intersection_id"},
+            {"event_id": "E110", "reason": "too_high_speed"},
         ],
     }
 
