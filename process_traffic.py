@@ -136,7 +136,7 @@ def summarize_intersection(events: list) -> dict:
         vehicle = event["vehicle_type"]
         vehicle_types[vehicle] = vehicle_types.get(vehicle, 0) + 1
         total_speed += event["speed_kmh"]
-        if event["speed_kmh"] >= SPEED_LIMIT_KMH:
+        if event["speed_kmh"] > SPEED_LIMIT_KMH:
             speeding_ids.append(event["event_id"])
 
     return {
