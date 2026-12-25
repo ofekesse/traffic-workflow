@@ -1,0 +1,18 @@
+[
+  {
+    "name": "get_intersection_report",
+    "description": "Returns traffic statistics for one intersection: number of valid events, average speed in km/h, count per vehicle type, and IDs of speeding events (above 70 km/h). Use it when the user asks what is happening at a specific intersection. Never guess an ID. If it is unknown, ask the user. The data comes from a saved events file, not a live feed.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "intersection_id": {
+          "type": "string",
+          "description": "Intersection ID, three letters, a hyphen and two digits, for example TLV-01"
+        }
+      },
+      "required": ["intersection_id"],
+      "additionalProperties": false
+    }
+  }
+]
