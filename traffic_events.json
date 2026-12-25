@@ -1,0 +1,78 @@
+[
+  {
+    "event_id": "E101",
+    "intersection_id": "TLV-01",
+    "timestamp": "2026-12-24T08:15:00Z",
+    "vehicle_type": "car",
+    "speed_kmh": 54
+  },
+  {
+    "event_id": "E102",
+    "intersection_id": "  tlv-01 ",
+    "timestamp": "2026-12-24T08:15:12Z",
+    "vehicle_type": "BUS",
+    "speed_kmh": 38
+  },
+  {
+    "event_id": "E103",
+    "intersection_id": "TLV-02",
+    "timestamp": "2026-12-24T08:15:20Z",
+    "vehicle_type": "car",
+    "speed_kmh": -12
+  },
+  {
+    "event_id": "E104",
+    "intersection_id": "TLV-01",
+    "timestamp": "2026-12-24T08:15:35Z",
+    "vehicle_type": "truck",
+    "speed_kmh": 87
+  },
+  {
+    "event_id": "E104",
+    "intersection_id": "TLV-01",
+    "timestamp": "2026-12-24T08:15:35Z",
+    "vehicle_type": "truck",
+    "speed_kmh": 87
+  },
+  {
+    "event_id": "E105",
+    "intersection_id": "TLV-02",
+    "timestamp": "2026-12-24T08:16:00Z",
+    "vehicle_type": "bike"
+  },
+  {
+    "event_id": "E106",
+    "intersection_id": "TLV-02",
+    "timestamp": "2026-12-24T08:16:10Z",
+    "vehicle_type": "car",
+    "speed_kmh": 62
+  },
+  {
+    "event_id": "E107",
+    "intersection_id": "TLV-01",
+    "timestamp": "2026-12-24T08:16:25Z",
+    "vehicle_type": "car",
+    "speed_kmh": 0
+  },
+  {
+    "event_id": "E108",
+    "intersection_id": "TLV-02",
+    "timestamp": "2026-12-24T08:16:40Z",
+    "vehicle_type": "CAR ",
+    "speed_kmh": 95
+  },
+  {
+    "event_id": "E109",
+    "intersection_id": "",
+    "timestamp": "2026-12-24T08:16:50Z",
+    "vehicle_type": "car",
+    "speed_kmh": 45
+  },
+  {
+    "event_id": "E110",
+    "intersection_id": "TLV-02",
+    "timestamp": "2026-12-24T08:16:58Z",
+    "vehicle_type": "bIke",
+    "speed_kmh": 400.1
+  }
+]
