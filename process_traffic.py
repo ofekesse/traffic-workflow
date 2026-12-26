@@ -174,6 +174,90 @@ def build_report(events: list) -> dict:
         "rejected": {"count": len(rejected), "records": rejected},
     }
 
+def filter_vehicle_stats(
+    events: list,
+    min_speed: float | None = None,
+    max_speed: float | None = None,
+    vehicle_types: list[str] | None = None,
+) -> dict:
+    """Goal: count the vehicles of each type inside a speed range.
+
+    INPUT: events - valid events, the first list returned by clean_events;
+        min_speed, max_speed - optional bounds, both inclusive;
+        vehicle_types - optional list of types, None means all types.
+    OUTPUT: {vehicle_type: {"amount", "speeding_events", "average_speed_kmh"}}.
+    Edge cases: empty events, an empty or unknown vehicle type, and a negative
+        or non-numeric bound raise ValueError. min_speed > max_speed are
+        swapped. A type with no matches has 0 counts and average None.
+    Example: speeds 60 and 80 of type "car", min_speed=75 ->
+        {"car": {"amount": 1, "speeding_events": 1, "average_speed_kmh": 80.0}}
+    """
+    if not events:
+        raise ValueError("empty data, no valid events to filter")
+
+    for name, value in (("min_speed", min_speed), ("max_speed", max_speed)):
+        if value is None:
+            continue
+        # bool is checked first because Python treats True/False as numbers.
+        if (
+            isinstance(value, bool)
+            or not isinstance(value, (int, float))
+            or not math.isfinite(value)
+        ):
+            raise ValueError(f"{name} must be a number")
+        if value < 0:
+            raise ValueError(f"{name} must be non-negative")
+
+    # Swap only two given bounds, so a default bound is never swapped.
+    if min_speed is not None and max_speed is not None and min_speed > max_speed:
+        min_speed, max_speed = max_speed, min_speed
+    if min_speed is None:
+        min_speed = 0
+    if max_speed is None:
+        max_speed = MAX_SPEED_KMH
+
+    existing_types = {event["vehicle_type"] for event in events}
+    if vehicle_types is None:
+        vehicle_types = existing_types
+    else:
+        if not vehicle_types:
+            raise ValueError("vehicle_types is empty")
+        if not all(isinstance(v_type, str) for v_type in vehicle_types):
+            raise ValueError("vehicle types must be text")
+        # A set counts "car" and "CAR " only once.
+        vehicle_types = {v_type.strip().lower() for v_type in vehicle_types}
+        unknown = vehicle_types - existing_types
+        if unknown:
+            raise ValueError(
+                f"unknown vehicle types: {sorted(unknown)}. "
+                f"Valid types: {sorted(existing_types)}"
+            )
+
+    filtered = {
+        v_type: {"amount": 0, "speeding_events": 0, "average_speed_kmh": 0}
+        for v_type in sorted(vehicle_types)
+    }
+
+    for event in events:
+        speed = event["speed_kmh"]
+        if event["vehicle_type"] in filtered and min_speed <= speed <= max_speed:
+            stats = filtered[event["vehicle_type"]]
+            stats["amount"] += 1
+            # Holds the sum until the loop below turns it into the average.
+            stats["average_speed_kmh"] += speed
+            if speed > SPEED_LIMIT_KMH:
+                stats["speeding_events"] += 1
+
+    for stats in filtered.values():
+        if stats["amount"] == 0:
+            stats["average_speed_kmh"] = None
+        else:
+            stats["average_speed_kmh"] = round(
+                stats["average_speed_kmh"] / stats["amount"], 2
+            )
+
+    return filtered
+
 
 def save_report(report: dict, path: Path) -> None:
     """Goal: write the report to a JSON file.
