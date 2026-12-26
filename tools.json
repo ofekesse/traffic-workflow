@@ -14,5 +14,26 @@
       "required": ["intersection_id"],
       "additionalProperties": false
     }
+  },
+  {
+    "name": "find_intersections",
+    "description": "Returns each intersection's ID, name and distance in meters. To get traffic data, call get_intersection_report with a returned ID. Use it when the user asks for intersections near a place. Never guess an ID. If it is unknown, ask the user. Limit: the search is only in Tel Aviv.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "place_name": {
+          "type": "string",
+          "description": "Name of the place for which to find intersections, e.g. 'Azrieli'"
+        },
+        "limit": {
+          "type": "integer",
+          "description": "Maximum number of intersections to return by distance from the place - nearest to farthest. Default is 3.",
+          "default": 3
+        }
+      },
+      "required": ["place_name"],
+      "additionalProperties": false
+    }
   }
 ]
