@@ -238,3 +238,36 @@ def test_bad_input_file_raises(tmp_path: Path, content: str) -> None:
 
     with pytest.raises(ValueError):
         pt.load_events(input_path)
+
+def test_filter_by_min_speed() -> None:
+    """Goal: check filtering by min_speed only, per vehicle type.
+
+    INPUT: none.
+    OUTPUT: None (asserts).
+    Edge cases: a speed exactly on the bound (50) is included.
+    Example: buses at 80 and 50 -> average 65
+    """
+    events = [make_event(speed_kmh=60), make_event(speed_kmh=80, vehicle_type="bus"),
+              make_event(vehicle_type="bus")]
+
+    results = pt.filter_vehicle_stats(events=events, min_speed=50)
+
+    assert results["bus"]["amount"] == 2
+    assert results["bus"]["speeding_events"] == 1
+    assert results["bus"]["average_speed_kmh"] == 65
+    assert results["car"]["amount"] == 1
+    assert results["car"]["speeding_events"] == 0
+    assert results["car"]["average_speed_kmh"] == 60
+
+def test_filter_by_negative_speed() -> None:
+    events = [make_event()]
+    with pytest.raises(ValueError):
+        pt.filter_vehicle_stats(events= events, min_speed=-0.1)
+
+def test_filter_out_of_range_empty() -> None:
+    events = [make_event()]
+
+    results = pt.filter_vehicle_stats(events=events, min_speed=0, max_speed=10)
+    assert results["car"]["amount"] == 0
+    assert results["car"]["speeding_events"] == 0
+    assert results["car"]["average_speed_kmh"] == None
