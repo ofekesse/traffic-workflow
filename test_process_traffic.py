@@ -51,6 +51,24 @@ def test_real_data_intersections() -> None:
             "vehicle_types": {"car": 2},
             "speeding_event_ids": ["E108"],
         },
+        "TLV-03": {
+            "valid_count": 4,
+            "average_speed_kmh": 64.0,
+            "vehicle_types": {"car": 2, "truck": 1, "bus": 1},
+            "speeding_event_ids": ["E112"],
+        },
+        "TLV-04": {
+            "valid_count": 3,
+            "average_speed_kmh": 46.33,
+            "vehicle_types": {"car": 2, "bike": 1},
+            "speeding_event_ids": ["E117"],
+        },
+        "TLV-05": {
+            "valid_count": 4,
+            "average_speed_kmh": 16.5,
+            "vehicle_types": {"bike": 1, "car": 2, "bus": 1},
+            "speeding_event_ids": [],
+        },
     }
 
 

@@ -1,0 +1,7 @@
+[
+  {"intersection_id": "TLV-01", "name": "דרך נמיר - פנקס", "lat": 32.0912, "lon": 34.7953},
+  {"intersection_id": "TLV-02", "name": "מנחם בגין - קפלן", "lat": 32.0734, "lon": 34.7904},
+  {"intersection_id": "TLV-03", "name": "רוקח - דרך נמיר", "lat": 32.0998, "lon": 34.7934},
+  {"intersection_id": "TLV-04", "name": "הרכבת - מנחם בגין", "lat": 32.0632, "lon": 34.7792},
+  {"intersection_id": "TLV-05", "name": "כיכר דיזנגוף", "lat": 32.0780, "lon": 34.7742}
+]
